@@ -318,7 +318,7 @@ func (t TamperableAssertionMaker) MakeAssertion(req *crewsaml.IdpAuthnRequest, s
 	// is how an unsolicited response comes to carry an InResponseTo at all —
 	// the point being to find out whether the SP matches it against a request
 	// it actually issued. crewjam/saml's own SP skips that check entirely once
-	// AllowIDPInitiated is set (service_provider.go:1191).
+	// AllowIDPInitiated is set (ServiceProvider.validateAssertion).
 	originalRequestID := req.Request.ID
 	inResponseTo := t.inResponseToOverride()
 	if inResponseTo != "" {
